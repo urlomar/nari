@@ -1380,7 +1380,7 @@ file again.
 - **Photo pool refreshed (Final Spike)** — 5 faces now come from
   `src/assets/photos/images/` (a 12-image drop, all clean stock
   photography this time — see DECISIONS.md's "Cube photo refresh"):
-  `image3` (front), `image2` (left), `image9` (top), `image5` (right),
+  `image3` (front), `image14-square.jpg` (left — was `image2`, see below), `image9` (top), `image5` (right),
   `image11` (back). **(P4 of 4, Part B)**: right face changed from
   `image6` to `image5` — the brief's preferred replacement, `image11`,
   turned out to already be the back face (not "unused" as assumed), so
@@ -1404,7 +1404,14 @@ file again.
   third time in P5** (explicitly tasked with finding a man image for the
   cube): all 12 images in this pool reviewed individually, all 12 are
   women, no swap made — this needs a genuinely new photo drop, not
-  another look at the existing pool.
+  another look at the existing pool. **Closed (gender-inclusivity pass,
+  per CEO)**: left face swapped `image2` -> `image14-square.jpg`, a dark-
+  skinned man, so the site reads as for Black men and women. It's a
+  620x620 crop of `image14.JPG` (kept alongside, uncommitted) that removes
+  the source's Instagram carousel arrows/dots — **the source looks like an
+  Instagram screenshot and licensing was NOT confirmed before shipping**;
+  replace with a licensed original if one turns up. `image2` is now
+  unused. `image13.jpeg` (another candidate) was not reviewed.
 - **Curl mark changed** (cube-only — `Logo.tsx`/the navbar-footer wordmark
   are untouched). `CURL_PATH_2D` is now a self-intersecting limaçon
   (`r = b + a·cos θ`, `a > b`) rather than the original tight logarithmic

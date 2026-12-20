@@ -16,7 +16,11 @@ import { useTheme } from "@/styles/useTheme";
 // image6 -> image5 swap (P4 of 4): image5 reviewed and cleared for rights
 // (studio backdrop, no press/event indicators) — see DECISIONS.md.
 import photoFront from "@/assets/photos/images/image3.png";
-import photoLeft from "@/assets/photos/images/image2.png";
+// image2 -> image14 (gender-inclusivity pass, per CEO): first man on the cube.
+// image14-square.jpg is a pre-cropped 620x620 square of image14.JPG with the
+// source's Instagram carousel arrows/dots removed. Source appears to be an
+// Instagram screenshot — licensing NOT confirmed; see DECISIONS.md.
+import photoLeft from "@/assets/photos/images/image14-square.jpg";
 import photoTop from "@/assets/photos/images/image9.png";
 import photoRight from "@/assets/photos/images/image5.png";
 import photoBack from "@/assets/photos/images/image11.png";

@@ -2413,3 +2413,24 @@ navigated to directly.
 Nothing new. This pass didn't touch the cube, the `"tehnique"` alias, or
 any data-layer code — both open items above (cube diversity gap,
 `"tehnique"` pending Airtable confirmation) carry forward unchanged.
+
+## Cube: first man on the cube (gender-inclusivity pass)
+Per the CEO's direction to make the site visibly inclusive of Black men as
+well as women, the cube's left face changed from `image2` to `image14`
+(a dark-skinned man, natural curls, plain studio backdrop) — closing the
+"no man on the cube" gap carried since the Final Spike photo refresh.
+Chosen by the user over `image13` after previewing locally.
+- **Crop**: the source (`image14.JPG`, 700x876) is a screenshot of an
+  Instagram carousel — visible ‹ › arrows at the left/right edges and
+  page dots at the bottom. `Cube.tsx`'s center-square crop would have
+  removed the dots but kept both arrows, so a pre-cropped
+  `image14-square.jpg` (620x620, x offset 40, y offset 0 — clears both
+  arrows, keeps the full hair silhouette) is what the cube imports.
+  Lowercase `.jpg` on the committed file on purpose: Vercel's Linux
+  filesystem is case-sensitive, macOS's isn't.
+- **Rights: not confirmed.** Unlike every other photo in the pool, this
+  isn't verified stock — it appears to be someone's Instagram post.
+  Flagged to the user before shipping; shipped at their direction.
+  Replace with a licensed original (from the photographer or a stock
+  source) when possible.
+
