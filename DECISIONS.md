@@ -2434,3 +2434,34 @@ Chosen by the user over `image13` after previewing locally.
   Replace with a licensed original (from the photographer or a stock
   source) when possible.
 
+
+## Cube: second man + image15 pairing
+Per the CEO: right face `image5` -> `image13`, back face `image11` ->
+`image15`. The cube is now 2 men (left, right) and 3 women (front, top,
+back), plus the Logo face.
+- **Placement is deliberate**: seen from outside, the back face's left edge
+  meets the right face, so the woman in `image15` (profile, looking left)
+  appears to look around the corner at the man in `image13`. Confirmed with
+  screenshots of the rotated cube. Keep them on adjacent faces.
+- **Crops**: `image13-square.jpg` is 410x410 from offset (0, 0) of the
+  452x678 source. `image15-square.jpg` is 1620x1620 from offset (1560, 0)
+  of the 3497x1960 source, scaled to 1024x1024. The default center crop
+  would have cut off much of her hair.
+- **Rights: not confirmed** for either photo; the source is unknown.
+
+## Cube: 'Ethereal glow' look
+The photos read as flat and dark on the cube. Causes: react-three-fiber's
+default ACES tone mapping, plus low light levels. Three looks were compared
+in dark and light mode; the user picked B.
+- **B, "glow" (live)**: no tone mapping, brighter even light, clearcoat
+  gloss, highlight bloom + brand color wash baked into each photo's canvas,
+  and a CSS halo behind the cube.
+- **A, "clean" (kept as a switch)**: the brightness and gloss only. Set
+  `CUBE_LOOK` to `"clean"` in `Cube.tsx`.
+- **C, "full dreamy" (rejected)**: B turned up; tinted dark hair purple.
+- **Reflections must stay neutral**: pink/purple reflection lights turned
+  black hair maroon and tinted skin. The bloom is limited to highlights so
+  it doesn't lighten skin. Recheck faces against the source photos after
+  any lighting change.
+- No postprocessing library: bloom is baked once per photo, so there is no
+  added per-frame blur pass.

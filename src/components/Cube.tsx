@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
+import { useTexture, Environment, Lightformer } from "@react-three/drei";
 import { RoundedBoxGeometry } from "three-stdlib";
 import * as THREE from "three";
 import { motion, useReducedMotion, type MotionValue } from "motion/react";
@@ -13,8 +13,6 @@ import { useTheme } from "@/styles/useTheme";
 // identifiable public figures) — unlike the last two photo drops, nothing
 // here needed to be excluded. image1 is reserved for the About page; these
 // 5 are picked from the remaining 11 for skin-tone and styling spread.
-// image6 -> image5 swap (P4 of 4): image5 reviewed and cleared for rights
-// (studio backdrop, no press/event indicators) — see DECISIONS.md.
 import photoFront from "@/assets/photos/images/image3.png";
 // image2 -> image14 (gender-inclusivity pass, per CEO): first man on the cube.
 // image14-square.jpg is a pre-cropped 620x620 square of image14.JPG with the
@@ -22,8 +20,13 @@ import photoFront from "@/assets/photos/images/image3.png";
 // Instagram screenshot — licensing NOT confirmed; see DECISIONS.md.
 import photoLeft from "@/assets/photos/images/image14-square.jpg";
 import photoTop from "@/assets/photos/images/image9.png";
-import photoRight from "@/assets/photos/images/image5.png";
-import photoBack from "@/assets/photos/images/image11.png";
+// image5 -> image13 (right) and image11 -> image15 (back), per CEO: second man
+// on the cube, plus more curl-focused crops. Keep these two adjacent: seen from
+// outside, the back face's left edge meets the right face, so the woman in
+// image15 (profile, looking left) appears to look toward the man in image13.
+// Both are pre-cropped squares; source/licensing not confirmed (DECISIONS.md).
+import photoRight from "@/assets/photos/images/image13-square.jpg";
+import photoBack from "@/assets/photos/images/image15-square.jpg";
 
 /**
  * The cube's Logo-face curl mark — cube-only, per Nya's request (does NOT
@@ -56,6 +59,60 @@ const CURL_PATH_2D: Array<[number, number]> = [
 const FACE_SIZE = 768;
 
 /**
+ * The two approved cube looks. To switch, change CUBE_LOOK to "clean".
+ * - "glow": brightened + glossy, plus photo bloom, brand color wash, and halo
+ * - "clean": brightened + glossy only
+ * `glow`/`wash`/`halo` are 0-1 strengths; lower them to soften the look.
+ */
+const CUBE_LOOKS = {
+  glow: { glow: 0.45, wash: 0.24, halo: 0.6 },
+  clean: { glow: 0, wash: 0, halo: 0 },
+};
+const CUBE_LOOK: keyof typeof CUBE_LOOKS = "glow";
+const LOOK = CUBE_LOOKS[CUBE_LOOK];
+
+/** Bloom + brand wash baked into the photo canvas. Blur = downscale/upscale (ctx.filter is missing in older Safari). */
+function applyGlow(ctx: CanvasRenderingContext2D) {
+  const N = FACE_SIZE;
+  if (LOOK.glow) {
+    let prev: HTMLCanvasElement = ctx.canvas;
+    for (const size of [256, 96, 40]) {
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      const g = c.getContext("2d")!;
+      g.imageSmoothingQuality = "high";
+      g.drawImage(prev, 0, 0, size, size);
+      prev = c;
+    }
+    // Multiply the blurred copy by itself so only real highlights bloom —
+    // mid-tones mostly drop out, which keeps skin from being lightened.
+    const hi = document.createElement("canvas");
+    hi.width = hi.height = 40;
+    const h = hi.getContext("2d")!;
+    h.drawImage(prev, 0, 0);
+    h.globalCompositeOperation = "multiply";
+    h.drawImage(prev, 0, 0);
+    h.drawImage(hi, 0, 0);
+    ctx.save();
+    ctx.imageSmoothingQuality = "high";
+    ctx.globalCompositeOperation = "screen";
+    ctx.globalAlpha = LOOK.glow;
+    ctx.drawImage(hi, 0, 0, N, N);
+    ctx.restore();
+  }
+  if (LOOK.wash) {
+    const corners: Array<[number, number, string]> = [[0, 0, "168,85,247"], [N, 0, "236,72,153"], [N, N, "251,146,60"], [0, N, "168,85,247"]];
+    for (const [x, y, rgb] of corners) {
+      const g = ctx.createRadialGradient(x, y, 0, x, y, N * 0.55);
+      g.addColorStop(0, `rgba(${rgb},${LOOK.wash})`);
+      g.addColorStop(1, `rgba(${rgb},0)`);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, N, N);
+    }
+  }
+}
+
+/**
  * Center-crops any source image to a square via canvas "cover" math (scale
  * by the larger of width/height ratios, then let the overflow clip against
  * the canvas bounds) — never stretches non-square source photos to fit,
@@ -74,6 +131,7 @@ function cropToSquareTexture(image: unknown, maxAnisotropy: number) {
   const dw = iw * scale;
   const dh = ih * scale;
   ctx.drawImage(img, (FACE_SIZE - dw) / 2, (FACE_SIZE - dh) / 2, dw, dh);
+  applyGlow(ctx);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = maxAnisotropy;
@@ -194,15 +252,21 @@ function RotatingCube({ scrollProgress, reducedMotion, theme }: RotatingCubeProp
   const rimGeometry = useMemo(() => new RoundedBoxGeometry(2.16, 2.16, 2.16, 5, 0.18), []);
 
   const materials = useMemo(() => {
-    const photoOpts = { roughness: 0.55, metalness: 0.05 };
+    const photoOpts = {
+      roughness: 0.7,
+      metalness: 0,
+      clearcoat: 1,
+      clearcoatRoughness: 0.28,
+      envMapIntensity: 0.55,
+    };
     const logoTex = makeLogoFaceTexture(theme, maxAnisotropy);
     return [
-      new THREE.MeshStandardMaterial({ map: cropToSquareTexture(texRight.image, maxAnisotropy), ...photoOpts }), // +x right
-      new THREE.MeshStandardMaterial({ map: cropToSquareTexture(texLeft.image, maxAnisotropy), ...photoOpts }), // -x left
-      new THREE.MeshStandardMaterial({ map: cropToSquareTexture(texTop.image, maxAnisotropy), ...photoOpts }), // +y top
-      new THREE.MeshStandardMaterial({ map: logoTex, roughness: 0.5, metalness: 0.08 }), // -y bottom (Logo face)
-      new THREE.MeshStandardMaterial({ map: cropToSquareTexture(texFront.image, maxAnisotropy), ...photoOpts }), // +z front
-      new THREE.MeshStandardMaterial({ map: cropToSquareTexture(texBack.image, maxAnisotropy), ...photoOpts }), // -z back
+      new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texRight.image, maxAnisotropy), ...photoOpts }), // +x right
+      new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texLeft.image, maxAnisotropy), ...photoOpts }), // -x left
+      new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texTop.image, maxAnisotropy), ...photoOpts }), // +y top
+      new THREE.MeshPhysicalMaterial({ map: logoTex, ...photoOpts }), // -y bottom (Logo face)
+      new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texFront.image, maxAnisotropy), ...photoOpts }), // +z front
+      new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texBack.image, maxAnisotropy), ...photoOpts }), // -z back
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [texFront, texLeft, texTop, texRight, texBack, theme, maxAnisotropy]);
@@ -393,10 +457,17 @@ export function Cube() {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
     >
-      <Canvas camera={{ position: [0, 0, 5.2], fov: 38 }} dpr={[1, 2]}>
-        <ambientLight intensity={0.65} />
-        <directionalLight position={[3, 4, 5]} intensity={1.3} />
-        <directionalLight position={[-4, -2, -3]} intensity={0.35} color="#A855F7" />
+      {LOOK.halo > 0 && <div className={s.halo} style={{ opacity: LOOK.halo }} />}
+      {/* `flat` disables the default ACES tone mapping, which dulled the photos. */}
+      <Canvas flat camera={{ position: [0, 0, 5.2], fov: 38 }} dpr={[1, 2]}>
+        <ambientLight intensity={2.55} />
+        <directionalLight position={[3, 4, 5]} intensity={0.45} />
+        {/* Reflections for the clearcoat. Keep these neutral: colored lights
+            here visibly tinted dark hair and skin. Rendered once, no network. */}
+        <Environment resolution={256} frames={1}>
+          <Lightformer form="rect" intensity={1.1} position={[-2.4, 3.4, 4]} rotation-z={0.5} scale={[0.5, 5, 1]} target={[0, 0, 0]} />
+          <Lightformer form="circle" intensity={1.8} position={[0, 6, -1]} scale={4} target={[0, 0, 0]} />
+        </Environment>
         <Suspense fallback={null}>
           <RotatingCube scrollProgress={scrollYProgress} reducedMotion={reducedMotion} theme={theme} />
         </Suspense>

@@ -1380,8 +1380,11 @@ file again.
 - **Photo pool refreshed (Final Spike)** — 5 faces now come from
   `src/assets/photos/images/` (a 12-image drop, all clean stock
   photography this time — see DECISIONS.md's "Cube photo refresh"):
-  `image3` (front), `image14-square.jpg` (left — was `image2`, see below), `image9` (top), `image5` (right),
-  `image11` (back). **(P4 of 4, Part B)**: right face changed from
+  `image3` (front), `image14-square.jpg` (left — was `image2`, see below), `image9` (top),
+  `image13-square.jpg` (right — was `image5`), `image15-square.jpg` (back —
+  was `image11`). Keep image13/image15 on adjacent faces: she looks toward
+  him around the shared edge. Licensing for both is unconfirmed; see
+  DECISIONS.md's "Cube: second man + image15 pairing". Older history: **(P4 of 4, Part B)**: right face changed from
   `image6` to `image5` — the brief's preferred replacement, `image11`,
   turned out to already be the back face (not "unused" as assumed), so
   the fallback was used instead and the discrepancy flagged rather than
@@ -1411,7 +1414,7 @@ file again.
   the source's Instagram carousel arrows/dots — **the source looks like an
   Instagram screenshot and licensing was NOT confirmed before shipping**;
   replace with a licensed original if one turns up. `image2` is now
-  unused. `image13.jpeg` (another candidate) was not reviewed.
+  unused.
 - **Curl mark changed** (cube-only — `Logo.tsx`/the navbar-footer wordmark
   are untouched). `CURL_PATH_2D` is now a self-intersecting limaçon
   (`r = b + a·cos θ`, `a > b`) rather than the original tight logarithmic
@@ -1459,6 +1462,10 @@ file again.
   not replacing — Hero's existing `clipReveal` wipe on the outer `.art`
   wrapper. Respects `prefers-reduced-motion` (jumps straight to the final
   state).
+- **Look switch**: `CUBE_LOOK` in `Cube.tsx` is `"glow"` (live) or
+  `"clean"` (brighter + glossy, no bloom/wash/halo). Keep the Canvas `flat`
+  and the `Environment` reflections neutral-colored — see DECISIONS.md's
+  "Cube: 'Ethereal glow' look".
 - **Lazy-loaded from `Hero.tsx`** (`React.lazy` + `Suspense`, fallback is
   an empty `div` sized via `Cube.module.css`'s `.canvasWrap` so there's no
   layout shift). three.js + fiber + drei add ~230kB gzipped — isolating

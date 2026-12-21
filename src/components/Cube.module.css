@@ -1,6 +1,7 @@
 /* src/components/Cube.module.css */
 
 .canvasWrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 1;
   max-width: 420px;
@@ -12,3 +13,17 @@
 .canvasWrap:active {
   cursor: grabbing;
 }
+
+.halo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    closest-side,
+    var(--color-accent-end) 0%,
+    color-mix(in srgb, var(--color-accent-start) 75%, transparent) 62%,
+    color-mix(in srgb, var(--color-accent-start) 25%, transparent) 82%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+.canvasWrap > :not(.halo) { position: relative; }
