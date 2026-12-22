@@ -27,6 +27,11 @@ import photoTop from "@/assets/photos/images/image9.png";
 // Both are pre-cropped squares; source/licensing not confirmed (DECISIONS.md).
 import photoRight from "@/assets/photos/images/image13-square.jpg";
 import photoBack from "@/assets/photos/images/image15-square.jpg";
+// Bottom face: was the canvas-drawn "Nari" logo mark (makeLogoFaceTexture,
+// kept below in case it comes back); now image12, per CEO, to put another
+// hair texture on the cube. image12-square.jpg is a 900x900 crop of
+// image12.png nudged toward the top so more of the hair stays in frame.
+import photoBottom from "@/assets/photos/images/image12-square.jpg";
 
 /**
  * The cube's Logo-face curl mark — cube-only, per Nya's request (does NOT
@@ -239,12 +244,13 @@ function RotatingCube({ scrollProgress, reducedMotion, theme }: RotatingCubeProp
   const rimRef = useRef<THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>>(null);
   const { gl } = useThree();
 
-  const [texFront, texLeft, texTop, texRight, texBack] = useTexture([
+  const [texFront, texLeft, texTop, texRight, texBack, texBottom] = useTexture([
     photoFront,
     photoLeft,
     photoTop,
     photoRight,
     photoBack,
+    photoBottom,
   ]);
 
   const maxAnisotropy = useMemo(() => gl.capabilities.getMaxAnisotropy(), [gl]);
@@ -259,17 +265,16 @@ function RotatingCube({ scrollProgress, reducedMotion, theme }: RotatingCubeProp
       clearcoatRoughness: 0.28,
       envMapIntensity: 0.55,
     };
-    const logoTex = makeLogoFaceTexture(theme, maxAnisotropy);
     return [
       new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texRight.image, maxAnisotropy), ...photoOpts }), // +x right
       new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texLeft.image, maxAnisotropy), ...photoOpts }), // -x left
       new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texTop.image, maxAnisotropy), ...photoOpts }), // +y top
-      new THREE.MeshPhysicalMaterial({ map: logoTex, ...photoOpts }), // -y bottom (Logo face)
+      new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texBottom.image, maxAnisotropy), ...photoOpts }), // -y bottom
       new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texFront.image, maxAnisotropy), ...photoOpts }), // +z front
       new THREE.MeshPhysicalMaterial({ map: cropToSquareTexture(texBack.image, maxAnisotropy), ...photoOpts }), // -z back
     ];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [texFront, texLeft, texTop, texRight, texBack, theme, maxAnisotropy]);
+  }, [texFront, texLeft, texTop, texRight, texBack, texBottom, maxAnisotropy]);
 
   const rimTexture = useMemo(() => makeRimGradientTexture(), []);
   const rimMaterial = useMemo(

@@ -1382,7 +1382,9 @@ file again.
   photography this time — see DECISIONS.md's "Cube photo refresh"):
   `image3` (front), `image14-square.jpg` (left — was `image2`, see below), `image9` (top),
   `image13-square.jpg` (right — was `image5`), `image15-square.jpg` (back —
-  was `image11`). Keep image13/image15 on adjacent faces: she looks toward
+  was `image11`), `image12-square.jpg` (bottom — was the canvas-drawn
+  Logo face, swapped per CEO to show another hair texture; a 900x900 crop
+  of `image12.png` nudged upward to keep the hair in frame). Keep image13/image15 on adjacent faces: she looks toward
   him around the shared edge. Licensing for both is unconfirmed; see
   DECISIONS.md's "Cube: second man + image15 pairing". Older history: **(P4 of 4, Part B)**: right face changed from
   `image6` to `image5` — the brief's preferred replacement, `image11`,
@@ -1434,10 +1436,11 @@ file again.
   let overflow clip against the canvas), same idea as CSS
   `background-size: cover`. Runs once per photo (baked into a canvas,
   not redone per frame).
-- **The 6th face is the Logo mark**, canvas-drawn (`makeLogoFaceTexture`)
-  as "Nar" text + a stem + the same curl polyline `Logo.tsx`'s SVG uses —
-  not another gradient panel. Regenerates per theme (`useTheme()`) since a
-  WebGL canvas texture can't read CSS custom properties itself.
+- **All 6 faces are photos now** (bottom face was the Logo mark until the
+  image12 swap). `makeLogoFaceTexture` (canvas-drawn "Nar" + stem + curl)
+  is still in `Cube.tsx`, unused, so restoring the Logo face is a one-line
+  change in the `materials` array — it regenerated per theme via
+  `useTheme()`, so pass `theme` back into that memo's deps if you restore it.
 - **Rim/edge glow** is a second mesh, not a shader: same geometry scaled
   up ~8% (`RoundedBoxGeometry(2.16,...)` vs. the base `2`), `THREE.BackSide`,
   additive blending, brand-gradient canvas texture, sharing the main
@@ -1509,11 +1512,8 @@ file again.
   frame rate. If drag-release ever looks like it "sticks" instead of
   easing back, check for a flat multiplier having crept back in before
   assuming it's a browser/hardware issue.
-- The one non-photo face (bottom) is a canvas-generated texture
-  (`CanvasTexture`, not CSS — WebGL materials need real texture data)
-  redrawing the Logo's "Nar" + stem + curl-mark path from the same point
-  array `Logo.tsx` uses for its SVG curl, rather than duplicating the
-  spiral math. See the updated bullet list above (Spike 2 continuation)
+- The bottom face used to be a canvas-generated Logo texture (now a
+  photo — see above). See the updated bullet list above (Spike 2 continuation)
   for the other 5 faces, rim glow, magnetic hover, and entrance — this
   was originally 3 photo + 3 gradient faces and has since changed.
 

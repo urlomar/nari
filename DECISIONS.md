@@ -2465,3 +2465,14 @@ in dark and light mode; the user picked B.
   any lighting change.
 - No postprocessing library: bloom is baked once per photo, so there is no
   added per-frame blur pass.
+
+## Cube: Logo face -> image12
+Per CEO, the bottom face's "Nari" logo mark was replaced with `image12`
+to put another hair texture and skin tone on the cube. It's a 900x900
+crop of `image12.png` (`image12-square.jpg`) moved slightly up from
+center, so the top of the curls isn't cut off. It goes through the same
+`cropToSquareTexture` + glow path as the other five photos, so it matches
+the live "glow" look. Checked with screenshots in light and dark mode.
+`makeLogoFaceTexture` is kept in `Cube.tsx`, unused, so the change is easy
+to undo. Licensing for image12 is not confirmed; it came in the original
+12-image stock drop.
