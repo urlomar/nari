@@ -20,13 +20,12 @@ import photoFront from "@/assets/photos/images/image3.png";
 // Instagram screenshot — licensing NOT confirmed; see DECISIONS.md.
 import photoLeft from "@/assets/photos/images/image14-square.jpg";
 import photoTop from "@/assets/photos/images/image9.png";
-// image5 -> image13 (right) and image11 -> image15 (back), per CEO: second man
-// on the cube, plus more curl-focused crops. Keep these two adjacent: seen from
-// outside, the back face's left edge meets the right face, so the woman in
-// image15 (profile, looking left) appears to look toward the man in image13.
-// Both are pre-cropped squares; source/licensing not confirmed (DECISIONS.md).
+// image5 -> image13 (right), per CEO: second man on the cube. Pre-cropped
+// square; source/licensing not confirmed (DECISIONS.md).
 import photoRight from "@/assets/photos/images/image13-square.jpg";
-import photoBack from "@/assets/photos/images/image15-square.jpg";
+// image11 -> image15 -> image16 (back), per CEO. image16-square.jpg is a centered
+// 873x873 crop of the landscape image16.jpeg. Source/licensing not confirmed.
+import photoBack from "@/assets/photos/images/image16-square.jpg";
 // Bottom face: was the canvas-drawn "Nari" logo mark (makeLogoFaceTexture,
 // kept below in case it comes back); now image12, per CEO, to put another
 // hair texture on the cube. image12-square.jpg is a 900x900 crop of

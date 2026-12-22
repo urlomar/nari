@@ -1381,12 +1381,15 @@ file again.
   `src/assets/photos/images/` (a 12-image drop, all clean stock
   photography this time — see DECISIONS.md's "Cube photo refresh"):
   `image3` (front), `image14-square.jpg` (left — was `image2`, see below), `image9` (top),
-  `image13-square.jpg` (right — was `image5`), `image15-square.jpg` (back —
-  was `image11`), `image12-square.jpg` (bottom — was the canvas-drawn
+  `image13-square.jpg` (right — was `image5`), `image16-square.jpg` (back —
+  was `image11`, then `image15`; a centered 873x873 crop of the landscape
+  `image16.jpeg`), `image12-square.jpg` (bottom — was the canvas-drawn
   Logo face, swapped per CEO to show another hair texture; a 900x900 crop
-  of `image12.png` nudged upward to keep the hair in frame). Keep image13/image15 on adjacent faces: she looks toward
-  him around the shared edge. Licensing for both is unconfirmed; see
-  DECISIONS.md's "Cube: second man + image15 pairing". Older history: **(P4 of 4, Part B)**: right face changed from
+  of `image12.png` nudged upward to keep the hair in frame). The old
+  image13/image15 "she looks toward him" pairing ended with the image16
+  swap; the CEO prefers the image14 (left) + image3 (front) pairing, so keep
+  those two adjacent. Licensing for image13/14/16 is unconfirmed; see
+  DECISIONS.md. Older history: **(P4 of 4, Part B)**: right face changed from
   `image6` to `image5` — the brief's preferred replacement, `image11`,
   turned out to already be the back face (not "unused" as assumed), so
   the fallback was used instead and the discrepancy flagged rather than

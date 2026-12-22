@@ -2476,3 +2476,11 @@ the live "glow" look. Checked with screenshots in light and dark mode.
 `makeLogoFaceTexture` is kept in `Cube.tsx`, unused, so the change is easy
 to undo. Licensing for image12 is not confirmed; it came in the original
 12-image stock drop.
+
+## Cube: back face image15 -> image16
+Per CEO, the back face now shows `image16`, as `image16-square.jpg`: a
+centered 873x873 crop of the landscape `image16.jpeg`, with only the
+outermost curl tips trimmed. It uses the same glow path as every other
+face. This ends the image13/image15 "looking toward each other" pairing,
+which the CEO is fine with. The pairing she wants to keep is image14
+(left) + image3 (front). Licensing for image16 is not confirmed.
